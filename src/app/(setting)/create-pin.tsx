@@ -47,9 +47,12 @@ export default function CreatePinScreen() {
         try {
             setIsSubmitting(true);
 
-            await api.post("/pin/transaction-pin", {
+            const userPin = await api.post("/pin/transaction-pin", {
                 pin,
             });
+
+            console.log(userPin, 'PIN');
+            
 
             Alert.alert(
                 "PIN Created",

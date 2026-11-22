@@ -36,6 +36,15 @@ export default function SettingsLayout() {
                     title: "Transactions",
                 }}
             />
+
+            <Stack.Screen
+                name=" transaction-details"
+                options={{
+                    title: " Transaction-details",
+                }}
+            />
+
+
         </Stack>
     );
 }

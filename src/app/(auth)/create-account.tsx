@@ -133,7 +133,7 @@ export default function CreatePinScreen() {
         { backgroundColor: colors.background },
       ]}
     >
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}>
 
         <View style={styles.header}>
           <Text
@@ -215,7 +215,7 @@ export default function CreatePinScreen() {
                 pin.length === PIN_LENGTH
                   ? colors.backgroundElement
                   : colors.backgroundSelected,
-              opacity: pressed ? 0.8 : 1,
+              opacity: pressed ? 0.6 : 1,
             },
           ]}
         >
@@ -238,14 +238,14 @@ const styles = StyleSheet.create({
 
   safeArea: {
     flex: 1,
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
     justifyContent: "space-between",
-    paddingBottom: 15,
+    paddingBottom: 10,
   },
 
   header: {
     alignItems: "center",
-    marginTop: 16,
+    marginTop: 0,
   },
 
   title: {
@@ -311,6 +311,6 @@ const styles = StyleSheet.create({
   line: {
     color: '#6C4DFF',
     textAlign: 'center',
-    marginTop: 3
+    marginTop: 7
   }
 });

@@ -143,26 +143,26 @@ export default function ConfirmPinScreen() {
     setErrorMessage("");
 
     try {
-      
+
       const purchaseBody =
         type === "DATA"
           ? {
-              network: network.id.toUpperCase(),
-              type: "DATA",
-              phone,
-              category: params.category,
-              dataValue: params.dataValue,
-              price: amount,
-              pin: enteredPin,
-            }
+            network: network.id.toUpperCase(),
+            type: "DATA",
+            phone,
+            category: params.category,
+            dataValue: params.dataValue,
+            price: amount,
+            pin: enteredPin,
+          }
           : {
-              network: network.id.toUpperCase(),
-              type: "AIRTIME",
-              phone,
-              amount,
-              price: amount,
-              pin: enteredPin,
-            };
+            network: network.id.toUpperCase(),
+            type: "AIRTIME",
+            phone,
+            amount,
+            price: amount,
+            pin: enteredPin,
+          };
 
       const response = await api.post(
         "/vtuagent/purchase",
@@ -170,7 +170,7 @@ export default function ConfirmPinScreen() {
       );
 
       router.replace({
-        pathname: "/",
+        pathname: "/home-screen",
         params: {
           network: network.id,
           type: type.toLowerCase(),
@@ -183,13 +183,14 @@ export default function ConfirmPinScreen() {
         },
       });
     } catch (error) {
-      if (__DEV__) {
-        console.warn(
-          "Purchase failed:",
-          axios.isAxiosError(error)
-            ? error.message
-            : "unknown error",
-        );
+      if (axios.isAxiosError(error)) {
+        console.warn("Purchase failed:", {
+          status: error.response?.status,
+          data: error.response?.data,
+          message: error.message,
+        });
+      } else {
+        console.warn("Unexpected purchase error:", error);
       }
 
       if (axios.isAxiosError<PurchaseErrorResponse>(error)) {
@@ -254,7 +255,7 @@ export default function ConfirmPinScreen() {
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          
+
           <View style={styles.topBar}>
             <Pressable
               onPress={() => router.back()}
@@ -348,7 +349,7 @@ export default function ConfirmPinScreen() {
             </View>
           </View>
 
-          
+
           <PinKeypad
             size={keySize}
             pinLength={PIN_LENGTH}

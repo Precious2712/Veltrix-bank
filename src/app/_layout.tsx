@@ -53,7 +53,7 @@ export default function TabLayout() {
           />
 
           <Stack.Screen
-            name='confirm-pin'
+            name='confirm-purchase'
             options={{
               headerShown: false
             }}

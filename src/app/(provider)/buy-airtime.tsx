@@ -116,7 +116,7 @@ export default function BuyAirtimeScreen() {
         }
 
         router.push({
-            pathname: "/confirm-pin",
+            pathname: "/confirm-purchase",
             params: {
                 network: apiNetwork,
                 type: "AIRTIME",

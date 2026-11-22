@@ -114,7 +114,7 @@ export default function BuyDataScreen() {
         const apiNetwork = getApiNetwork(network.id);
 
         router.push({
-            pathname: "/confirm-pin",
+            pathname: "/confirm-purchase",
             params: {
                 network: apiNetwork,
                 type: "DATA",
