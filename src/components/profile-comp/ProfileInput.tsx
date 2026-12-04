@@ -104,11 +104,11 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 32,
         lineHeight: 38,
-        fontWeight: '800',
+        fontWeight: '400',
         letterSpacing: -0.6,
     },
     hint: {
-        fontSize: 16,
+        fontSize: 10,
         lineHeight: 22,
         marginTop: 8,
     },
@@ -117,15 +117,17 @@ const styles = StyleSheet.create({
         borderRadius: 18,
         borderWidth: 1.5,
         paddingHorizontal: 18,
-        paddingVertical: Platform.OS === 'ios' ? 18 : 6,
+        paddingVertical: Platform.OS === 'ios' ? 20 : 14,
+        minHeight: 65,
+        justifyContent: 'center',
     },
     input: {
-        fontSize: 22,
-        fontWeight: '600',
+        fontSize: 17,
+        fontWeight: '500',
         padding: 0,
     },
     multiline: {
-        minHeight: 88,
+        minHeight: 100,
         textAlignVertical: 'top',
     },
     metaRow: {

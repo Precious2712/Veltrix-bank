@@ -43,14 +43,6 @@ export default function SettingsLayout() {
                 }}
             />
 
-            <Stack.Screen
-                name="admin"
-                options={{
-                    title: "Admin",
-                }}
-            />
-
-
         </Stack>
     );
 }
