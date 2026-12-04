@@ -66,6 +66,13 @@ export default function TabLayout() {
             }}
           />
 
+          <Stack.Screen
+            name='(admin)'
+            options={{
+              headerShown: false
+            }}
+          />
+
         </Stack>
 
       </ThemeProvider>

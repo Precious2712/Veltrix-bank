@@ -65,6 +65,24 @@ export function SideNav({
         },
     ];
 
+    const authentication: NavItem[] = [
+        {
+            label: "Admin",
+            icon: "receipt-outline",
+            route: "/(admin)/authentication",
+        },
+    ];
+
+    const wallet: NavItem[] = [
+        {
+            label: "wallet",
+            icon: "receipt-outline",
+            route: "/(admin)/wallet",
+        },
+    ];
+
+
+
     const handleLogout = async () => {
         await signOut();
 
@@ -228,6 +246,30 @@ export function SideNav({
                         </Text>
 
                         {activityItems.map((item) => (
+                            <RenderNavItem
+                                key={item.label}
+                                item={item}
+                                onClose={onClose}
+                                textColor={textColor}
+                                mutedTextColor={mutedTextColor}
+                                surfaceColor={surfaceColor}
+                                borderColor={borderColor}
+                            />
+                        ))}
+
+                        {authentication.map((item) => (
+                            <RenderNavItem
+                                key={item.label}
+                                item={item}
+                                onClose={onClose}
+                                textColor={textColor}
+                                mutedTextColor={mutedTextColor}
+                                surfaceColor={surfaceColor}
+                                borderColor={borderColor}
+                            />
+                        ))}
+
+                        {wallet.map((item) => (
                             <RenderNavItem
                                 key={item.label}
                                 item={item}

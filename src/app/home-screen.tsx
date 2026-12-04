@@ -25,6 +25,8 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { HISTORY, STATUS } from "@/components/data/history";
+
 const ACCENT = "#4A3DE0";
 const SCREEN_PADDING = 20;
 const TILE_GAP = 12;
@@ -62,6 +64,8 @@ export default function HomeScreen() {
     setOpen(true);
   };
 
+
+
   return (
     <View
       style={[
@@ -69,7 +73,7 @@ export default function HomeScreen() {
         { backgroundColor: colors.background },
       ]}
     >
-
+      
       <View
         pointerEvents="none"
         style={[
@@ -91,7 +95,6 @@ export default function HomeScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-
           <View style={styles.header}>
             <View style={styles.brandContainer}>
               <View style={styles.brandIcon}>
@@ -101,6 +104,7 @@ export default function HomeScreen() {
                   color="#FFFFFF"
                 />
               </View>
+
               <Pressable onPress={handleNav}>
                 <Text
                   style={[
@@ -114,7 +118,10 @@ export default function HomeScreen() {
                 <Text
                   style={[
                     styles.brandSubtitle,
-                    { color: colors.text, opacity: 0.6 },
+                    {
+                      color: colors.text,
+                      opacity: 0.6,
+                    },
                   ]}
                 >
                   Your digital experience
@@ -122,7 +129,7 @@ export default function HomeScreen() {
               </Pressable>
             </View>
 
-            <View
+            <Pressable
               style={[
                 styles.statusIcon,
                 {
@@ -137,23 +144,17 @@ export default function HomeScreen() {
                 size={21}
                 color={ACCENT}
               />
-            </View>
+            </Pressable>
           </View>
 
-
           <View style={styles.welcomeSection}>
-            <Text
-              style={[
-                styles.eyebrow,
-                { color: ACCENT },
-              ]}
-            >
+            <Text style={styles.eyebrow}>
               QUICK SERVICES
             </Text>
 
             <Text
               style={[
-                styles.title,
+                styles.mainTitle,
                 { color: colors.text },
               ]}
             >
@@ -163,7 +164,10 @@ export default function HomeScreen() {
             <Text
               style={[
                 styles.subtitle,
-                { color: colors.text, opacity: 0.65 },
+                {
+                  color: colors.text,
+                  opacity: 0.65,
+                },
               ]}
             >
               Select your network to get started with
@@ -171,7 +175,7 @@ export default function HomeScreen() {
             </Text>
           </View>
 
-
+          
           <View style={styles.grid}>
             {NETWORKS.map((network, index) => (
               <NetworkTile
@@ -186,7 +190,7 @@ export default function HomeScreen() {
             ))}
           </View>
 
-
+          
           <View style={styles.activitySection}>
             <View style={styles.activityHeader}>
               <Text
@@ -198,87 +202,222 @@ export default function HomeScreen() {
                 Recent activity
               </Text>
 
-              <Text
-                style={[
-                  styles.activityLabel,
-                  { color: ACCENT },
-                ]}
-              >
-                History
-              </Text>
+              <Pressable>
+                <Text style={styles.activityLabel}>
+                  History
+                </Text>
+              </Pressable>
             </View>
 
-            <View
-              style={[
-                styles.emptyActivity,
-                {
-                  backgroundColor: isDark
-                    ? "#1C1C2A"
-                    : "#F7F7FC",
-                  borderColor: isDark
-                    ? "#303044"
-                    : "#EEEEF5",
-                },
-              ]}
-            >
+            {HISTORY.length > 0 ? (
               <View
                 style={[
-                  styles.activityIcon,
+                  styles.card,
                   {
                     backgroundColor: isDark
-                      ? "#292940"
-                      : "#EBE9FF",
+                      ? "#1C1C2A"
+                      : "#FFFFFF",
+                    borderColor: isDark
+                      ? "#303044"
+                      : "#EEEEF5",
                   },
                 ]}
               >
-                <Ionicons
-                  name="receipt-outline"
-                  size={23}
-                  color={ACCENT}
-                />
+                {HISTORY.map((item, index) => {
+                  const st = STATUS[item.status];
+
+                  return (
+                    <View
+                      key={item.id}
+                      style={[
+                        styles.row,
+                        index > 0 && {
+                          borderTopWidth:
+                            StyleSheet.hairlineWidth,
+                          borderTopColor: isDark
+                            ? "#303044"
+                            : "#EEEEF5",
+                        },
+                      ]}
+                    >
+                      
+                      <View
+                        style={[
+                          styles.badge,
+                          {
+                            backgroundColor: item.color,
+                          },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.badgeText,
+                            {
+                              color:
+                                item.network === "MTN"
+                                  ? "#1A1A1A"
+                                  : "#FFFFFF",
+                            },
+                          ]}
+                        >
+                          {item.network === "9mobile"
+                            ? "9m"
+                            : item.network.slice(0, 1)}
+                        </Text>
+                      </View>
+
+                      
+                      <View style={styles.middle}>
+                        <Text
+                          style={[
+                            styles.activityTitle,
+                            { color: colors.text },
+                          ]}
+                          numberOfLines={1}
+                        >
+                          {item.network} {item.type}
+                        </Text>
+
+                        <Text
+                          style={[
+                            styles.sub,
+                            {
+                              color: colors.textSecondary,
+                            },
+                          ]}
+                          numberOfLines={1}
+                        >
+                          {item.phone} • {item.detail}
+                        </Text>
+
+                        <Text
+                          style={[
+                            styles.sub,
+                            {
+                              color: colors.textSecondary,
+                              opacity: 0.7,
+                            },
+                          ]}
+                        >
+                          {item.date}
+                        </Text>
+                      </View>
+
+                      
+                      <View style={styles.right}>
+                        <Text
+                          style={[
+                            styles.amount,
+                            { color: colors.text },
+                          ]}
+                        >
+                          ₦
+                          {item.amount.toLocaleString(
+                            "en-NG",
+                          )}
+                        </Text>
+
+                        <View style={styles.statusRow}>
+                          <Ionicons
+                            name={st.icon}
+                            size={13}
+                            color={st.color}
+                          />
+
+                          <Text
+                            style={[
+                              styles.statusText,
+                              { color: st.color },
+                            ]}
+                          >
+                            {st.label}
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  );
+                })}
               </View>
-
-              <Text
+            ) : (
+              
+              <View
                 style={[
-                  styles.emptyTitle,
-                  { color: colors.text },
+                  styles.emptyActivity,
+                  {
+                    backgroundColor: isDark
+                      ? "#1C1C2A"
+                      : "#F7F7FC",
+                    borderColor: isDark
+                      ? "#303044"
+                      : "#EEEEF5",
+                  },
                 ]}
               >
-                No transactions yet
-              </Text>
+                <View
+                  style={[
+                    styles.activityIcon,
+                    {
+                      backgroundColor: isDark
+                        ? "#292940"
+                        : "#EBE9FF",
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name="receipt-outline"
+                    size={23}
+                    color={ACCENT}
+                  />
+                </View>
 
-              <Text
-                style={[
-                  styles.emptySubtitle,
-                  { color: colors.text, opacity: 0.6 },
-                ]}
-              >
-                Your airtime and data purchases will
-                appear here.
-              </Text>
-            </View>
+                <Text
+                  style={[
+                    styles.emptyTitle,
+                    { color: colors.text },
+                  ]}
+                >
+                  No recent activity
+                </Text>
 
+                <Text
+                  style={[
+                    styles.emptySubtitle,
+                    {
+                      color: colors.textSecondary,
+                    },
+                  ]}
+                >
+                  Your airtime and data transactions
+                  will appear here.
+                </Text>
+              </View>
+            )}
+          </View>
 
-            <View style={styles.footer}>
-              <Ionicons
-                name="shield-checkmark-outline"
-                size={15}
-                color={colors.text}
-              />
+          
+          <View style={styles.footer}>
+            <Ionicons
+              name="shield-checkmark-outline"
+              size={15}
+              color={colors.text}
+            />
 
-              <Text
-                style={[
-                  styles.footerText,
-                  { color: colors.text, opacity: 0.55 },
-                ]}
-              >
-                Secure and reliable transactions
-              </Text>
-            </View>
+            <Text
+              style={[
+                styles.footerText,
+                {
+                  color: colors.text,
+                  opacity: 0.55,
+                },
+              ]}
+            >
+              Secure and reliable transactions
+            </Text>
           </View>
         </ScrollView>
       </SafeAreaView>
 
+      {/* Side navigation */}
       <SideNav
         visible={open}
         onClose={() => setOpen(false)}
@@ -290,6 +429,8 @@ export default function HomeScreen() {
     </View>
   );
 }
+
+
 
 const styles = StyleSheet.create({
   container: {
@@ -319,6 +460,7 @@ const styles = StyleSheet.create({
     gap: 26,
   },
 
+  // Header
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -360,6 +502,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 
+  // Welcome
   welcomeSection: {
     gap: 9,
   },
@@ -368,9 +511,10 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "800",
     letterSpacing: 1.5,
+    color: ACCENT,
   },
 
-  title: {
+  mainTitle: {
     fontSize: 29,
     lineHeight: 36,
     fontWeight: "800",
@@ -384,6 +528,7 @@ const styles = StyleSheet.create({
     maxWidth: 310,
   },
 
+  // Network grid
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -391,6 +536,7 @@ const styles = StyleSheet.create({
     rowGap: TILE_GAP,
   },
 
+  // Activity
   activitySection: {
     gap: 14,
   },
@@ -409,8 +555,72 @@ const styles = StyleSheet.create({
   activityLabel: {
     fontSize: 13,
     fontWeight: "700",
+    color: ACCENT,
   },
 
+  card: {
+    borderRadius: 20,
+    borderWidth: 1,
+    paddingHorizontal: 16,
+  },
+
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 14,
+  },
+
+  badge: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  badgeText: {
+    fontSize: 15,
+    fontWeight: "800",
+  },
+
+  middle: {
+    flex: 1,
+    gap: 2,
+  },
+
+  activityTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+  },
+
+  sub: {
+    fontSize: 11.5,
+    fontWeight: "500",
+  },
+
+  right: {
+    alignItems: "flex-end",
+    gap: 4,
+  },
+
+  amount: {
+    fontSize: 14,
+    fontWeight: "800",
+  },
+
+  statusRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+  },
+
+  statusText: {
+    fontSize: 11,
+    fontWeight: "700",
+  },
+
+  // Empty activity
   emptyActivity: {
     padding: 20,
     borderRadius: 20,
@@ -440,6 +650,7 @@ const styles = StyleSheet.create({
     maxWidth: 250,
   },
 
+  // Footer
   footer: {
     flexDirection: "row",
     alignItems: "center",

@@ -1,5 +1,4 @@
 
-
 import { Stack } from "expo-router";
 
 export default function SettingsLayout() {
@@ -38,9 +37,16 @@ export default function SettingsLayout() {
             />
 
             <Stack.Screen
-                name=" transaction-details"
+                name="transaction-details"
                 options={{
                     title: " Transaction-details",
+                }}
+            />
+
+            <Stack.Screen
+                name="admin"
+                options={{
+                    title: "Admin",
                 }}
             />
 
