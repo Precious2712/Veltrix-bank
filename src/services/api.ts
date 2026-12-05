@@ -6,7 +6,7 @@ import axios, {
 
 import * as SecureStore from "expo-secure-store";
 
-const API_BASE_URL = "http://192.168.77.155:3000";
+const API_BASE_URL = "https://veltrix-backend-api-1.onrender.com";
 
 const ACCESS_TOKEN_KEY = "veltrix_access_token";
 const REFRESH_TOKEN_KEY = "veltrix_refresh_token";
