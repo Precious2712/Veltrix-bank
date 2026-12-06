@@ -1,5 +1,5 @@
-
 import { useEffect, useRef, useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
     ActivityIndicator,
@@ -147,335 +147,337 @@ export default function FundWalletScreen() {
     });
 
     return (
-        <KeyboardAvoidingView
-            style={[styles.screen, { backgroundColor: c.bg }]}
-            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
-            <ScrollView
-                contentContainerStyle={styles.scrollContent}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}
-                refreshControl={
-                    <RefreshControl
-                        refreshing={isRefreshingWallet}
-                        onRefresh={refreshWallet}
-                        tintColor={c.brand}
-                        colors={[c.brand]}
-                    />
-                }
+        <SafeAreaView style ={styles.bod} edges={['bottom']}>
+            <KeyboardAvoidingView
+                style={[styles.screen, { backgroundColor: c.bg }]}
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-
-                <View style={styles.header}>
-                    <View style={styles.headerIcon}>
-                        <Ionicons
-                            name="wallet-outline"
-                            size={25}
-                            color={c.brand}
+                <ScrollView
+                    contentContainerStyle={styles.scrollContent}
+                    keyboardShouldPersistTaps="handled"
+                    showsVerticalScrollIndicator={false}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={isRefreshingWallet}
+                            onRefresh={refreshWallet}
+                            tintColor={c.brand}
+                            colors={[c.brand]}
                         />
-                    </View>
-
-                    <View style={styles.headerText}>
-                        <Text style={[styles.title, { color: c.text }]}>
-                            Fund Wallet
-                        </Text>
-
-                        <Text style={[styles.subtitle, { color: c.muted }]}>
-                            Add funds to your merchant wallet.
-                        </Text>
-                    </View>
-                </View>
-
-                <View
-                    style={[
-                        styles.balanceCard,
-                        {
-                            backgroundColor: c.brand,
-                        },
-                    ]}
+                    }
                 >
-                    <View style={styles.balanceTop}>
-                        <View>
-                            <Text style={styles.balanceLabel}>
-                                Available Balance
-                            </Text>
 
-                            <Text style={styles.balanceAmount}>
-                                {formatCurrency(balance)}
-                            </Text>
-                        </View>
-
-                        <View style={styles.balanceIcon}>
+                    <View style={styles.header}>
+                        <View style={styles.headerIcon}>
                             <Ionicons
-                                name="wallet"
-                                size={26}
-                                color="#FFFFFF"
-                            />
-                        </View>
-                    </View>
-
-                    <View style={styles.balanceDivider} />
-
-                    <View style={styles.balanceBottom}>
-                        <View>
-                            <Text style={styles.balanceSmallLabel}>
-                                Total Funded
-                            </Text>
-
-                            <Text style={styles.balanceSmallAmount}>
-                                {formatCurrency(totalFunded)}
-                            </Text>
-                        </View>
-
-                        <View style={styles.balanceStatus}>
-                            <View style={styles.statusDot} />
-
-                            <Text style={styles.statusText}>
-                                Active
-                            </Text>
-                        </View>
-                    </View>
-                </View>
-
-
-                {done && (
-                    <Animated.View
-                        style={[
-                            styles.successCard,
-                            {
-                                backgroundColor: dark
-                                    ? '#123B2D'
-                                    : '#E9F9F0',
-                                opacity: successOpacity,
-                                transform: [{ scale: successScale }],
-                            },
-                        ]}
-                    >
-                        <View
-                            style={[
-                                styles.successIcon,
-                                {
-                                    backgroundColor: dark
-                                        ? '#1C5942'
-                                        : '#D0F3DF',
-                                },
-                            ]}
-                        >
-                            <Ionicons
-                                name="checkmark-circle"
-                                size={24}
-                                color={c.ok}
+                                name="wallet-outline"
+                                size={25}
+                                color={c.brand}
                             />
                         </View>
 
-                        <View style={styles.successTextContainer}>
-                            <Text
-                                style={[
-                                    styles.successTitle,
-                                    { color: c.ok },
-                                ]}
-                            >
-                                Wallet funded successfully
+                        <View style={styles.headerText}>
+                            <Text style={[styles.title, { color: c.text }]}>
+                                Fund Wallet
                             </Text>
 
-                            <Text
-                                style={[
-                                    styles.successDescription,
-                                    { color: c.text },
-                                ]}
-                            >
-                                {formatCurrency(done.amount)} has been added
-                                to your merchant wallet.
+                            <Text style={[styles.subtitle, { color: c.muted }]}>
+                                Add funds to your merchant wallet.
                             </Text>
                         </View>
-                    </Animated.View>
-                )}
-
-
-                <View
-                    style={[
-                        styles.formCard,
-                        {
-                            backgroundColor: c.card,
-                            borderColor: c.line,
-                        },
-                    ]}
-                >
-                    <Text style={[styles.sectionTitle, { color: c.text }]}>
-                        Enter funding amount
-                    </Text>
-
-                    <Text style={[styles.inputLabel, { color: c.muted }]}>
-                        Amount (NGN)
-                    </Text>
+                    </View>
 
                     <View
                         style={[
-                            styles.amountInputContainer,
+                            styles.balanceCard,
                             {
-                                backgroundColor: c.input,
-                                borderColor: error ? c.danger : c.line,
+                                backgroundColor: c.brand,
                             },
                         ]}
                     >
-                        <Text style={[styles.currencySymbol, { color: c.text }]}>
-                            ₦
-                        </Text>
+                        <View style={styles.balanceTop}>
+                            <View>
+                                <Text style={styles.balanceLabel}>
+                                    Available Balance
+                                </Text>
 
-                        <TextInput
-                            value={raw}
-                            onChangeText={handleAmountChange}
-                            placeholder="0.00"
-                            placeholderTextColor={c.muted}
-                            keyboardType="number-pad"
+                                <Text style={styles.balanceAmount}>
+                                    {formatCurrency(balance)}
+                                </Text>
+                            </View>
+
+                            <View style={styles.balanceIcon}>
+                                <Ionicons
+                                    name="wallet"
+                                    size={26}
+                                    color="#FFFFFF"
+                                />
+                            </View>
+                        </View>
+
+                        <View style={styles.balanceDivider} />
+
+                        <View style={styles.balanceBottom}>
+                            <View>
+                                <Text style={styles.balanceSmallLabel}>
+                                    Total Funded
+                                </Text>
+
+                                <Text style={styles.balanceSmallAmount}>
+                                    {formatCurrency(totalFunded)}
+                                </Text>
+                            </View>
+
+                            <View style={styles.balanceStatus}>
+                                <View style={styles.statusDot} />
+
+                                <Text style={styles.statusText}>
+                                    Active
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+
+
+                    {done && (
+                        <Animated.View
                             style={[
-                                styles.amountInput,
-                                { color: c.text },
-                            ]}
-                            editable={!isLoading}
-                            maxLength={10}
-                        />
-                    </View>
-
-                    <View style={styles.limitRow}>
-                        <Text style={[styles.limitText, { color: c.muted }]}>
-                            Minimum: {formatCurrency(MIN_AMOUNT)}
-                        </Text>
-
-                        <Text style={[styles.limitText, { color: c.muted }]}>
-                            Maximum: {formatCurrency(MAX_AMOUNT)}
-                        </Text>
-                    </View>
-
-                    <Text style={[styles.quickLabel, { color: c.muted }]}>
-                        Quick amounts
-                    </Text>
-
-                    <View style={styles.quickAmounts}>
-                        {QUICK_AMOUNTS.map((value) => {
-                            const selected = amount === value;
-
-                            return (
-                                <Pressable
-                                    key={value}
-                                    onPress={() => selectQuickAmount(value)}
-                                    disabled={isLoading}
-                                    style={[
-                                        styles.quickAmountButton,
-                                        {
-                                            backgroundColor: selected
-                                                ? c.brand
-                                                : c.chip,
-                                            borderColor: selected
-                                                ? c.brand
-                                                : c.line,
-                                        },
-                                    ]}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.quickAmountText,
-                                            {
-                                                color: selected
-                                                    ? '#FFFFFF'
-                                                    : c.text,
-                                            },
-                                        ]}
-                                    >
-                                        ₦{value.toLocaleString('en-NG')}
-                                    </Text>
-                                </Pressable>
-                            );
-                        })}
-                    </View>
-
-                    {error !== '' && (
-                        <View
-                            style={[
-                                styles.errorContainer,
+                                styles.successCard,
                                 {
                                     backgroundColor: dark
-                                        ? '#421E25'
-                                        : '#FDECEE',
+                                        ? '#123B2D'
+                                        : '#E9F9F0',
+                                    opacity: successOpacity,
+                                    transform: [{ scale: successScale }],
                                 },
                             ]}
                         >
-                            <Ionicons
-                                name="alert-circle-outline"
-                                size={18}
-                                color={c.danger}
-                            />
-
-                            <Text
+                            <View
                                 style={[
-                                    styles.errorText,
-                                    { color: c.danger },
+                                    styles.successIcon,
+                                    {
+                                        backgroundColor: dark
+                                            ? '#1C5942'
+                                            : '#D0F3DF',
+                                    },
                                 ]}
                             >
-                                {error}
-                            </Text>
-                        </View>
+                                <Ionicons
+                                    name="checkmark-circle"
+                                    size={24}
+                                    color={c.ok}
+                                />
+                            </View>
+
+                            <View style={styles.successTextContainer}>
+                                <Text
+                                    style={[
+                                        styles.successTitle,
+                                        { color: c.ok },
+                                    ]}
+                                >
+                                    Wallet funded successfully
+                                </Text>
+
+                                <Text
+                                    style={[
+                                        styles.successDescription,
+                                        { color: c.text },
+                                    ]}
+                                >
+                                    {formatCurrency(done.amount)} has been added
+                                    to your merchant wallet.
+                                </Text>
+                            </View>
+                        </Animated.View>
                     )}
 
-                    <Pressable
-                        onPress={handleFundWallet}
-                        disabled={isLoading || !isValidAmount}
+
+                    <View
                         style={[
-                            styles.fundButton,
+                            styles.formCard,
                             {
-                                backgroundColor: c.brand,
-                                opacity:
-                                    isLoading || !isValidAmount ? 0.55 : 1,
+                                backgroundColor: c.card,
+                                borderColor: c.line,
                             },
                         ]}
                     >
-                        {isLoading ? (
-                            <ActivityIndicator color="#FFFFFF" />
-                        ) : (
-                            <>
+                        <Text style={[styles.sectionTitle, { color: c.text }]}>
+                            Enter funding amount
+                        </Text>
+
+                        <Text style={[styles.inputLabel, { color: c.muted }]}>
+                            Amount (NGN)
+                        </Text>
+
+                        <View
+                            style={[
+                                styles.amountInputContainer,
+                                {
+                                    backgroundColor: c.input,
+                                    borderColor: error ? c.danger : c.line,
+                                },
+                            ]}
+                        >
+                            <Text style={[styles.currencySymbol, { color: c.text }]}>
+                                ₦
+                            </Text>
+
+                            <TextInput
+                                value={raw}
+                                onChangeText={handleAmountChange}
+                                placeholder="0.00"
+                                placeholderTextColor={c.muted}
+                                keyboardType="number-pad"
+                                style={[
+                                    styles.amountInput,
+                                    { color: c.text },
+                                ]}
+                                editable={!isLoading}
+                                maxLength={10}
+                            />
+                        </View>
+
+                        <View style={styles.limitRow}>
+                            <Text style={[styles.limitText, { color: c.muted }]}>
+                                Minimum: {formatCurrency(MIN_AMOUNT)}
+                            </Text>
+
+                            <Text style={[styles.limitText, { color: c.muted }]}>
+                                Maximum: {formatCurrency(MAX_AMOUNT)}
+                            </Text>
+                        </View>
+
+                        <Text style={[styles.quickLabel, { color: c.muted }]}>
+                            Quick amounts
+                        </Text>
+
+                        <View style={styles.quickAmounts}>
+                            {QUICK_AMOUNTS.map((value) => {
+                                const selected = amount === value;
+
+                                return (
+                                    <Pressable
+                                        key={value}
+                                        onPress={() => selectQuickAmount(value)}
+                                        disabled={isLoading}
+                                        style={[
+                                            styles.quickAmountButton,
+                                            {
+                                                backgroundColor: selected
+                                                    ? c.brand
+                                                    : c.chip,
+                                                borderColor: selected
+                                                    ? c.brand
+                                                    : c.line,
+                                            },
+                                        ]}
+                                    >
+                                        <Text
+                                            style={[
+                                                styles.quickAmountText,
+                                                {
+                                                    color: selected
+                                                        ? '#FFFFFF'
+                                                        : c.text,
+                                                },
+                                            ]}
+                                        >
+                                            ₦{value.toLocaleString('en-NG')}
+                                        </Text>
+                                    </Pressable>
+                                );
+                            })}
+                        </View>
+
+                        {error !== '' && (
+                            <View
+                                style={[
+                                    styles.errorContainer,
+                                    {
+                                        backgroundColor: dark
+                                            ? '#421E25'
+                                            : '#FDECEE',
+                                    },
+                                ]}
+                            >
                                 <Ionicons
-                                    name="add-circle-outline"
-                                    size={20}
-                                    color="#FFFFFF"
+                                    name="alert-circle-outline"
+                                    size={18}
+                                    color={c.danger}
                                 />
 
-                                <Text style={styles.fundButtonText}>
-                                    Fund Wallet
+                                <Text
+                                    style={[
+                                        styles.errorText,
+                                        { color: c.danger },
+                                    ]}
+                                >
+                                    {error}
                                 </Text>
-                            </>
+                            </View>
                         )}
-                    </Pressable>
-                </View>
 
-                <View
-                    style={[
-                        styles.infoCard,
-                        {
-                            backgroundColor: c.card,
-                            borderColor: c.line,
-                        },
-                    ]}
-                >
-                    <View style={styles.infoIcon}>
-                        <Ionicons
-                            name="information-circle-outline"
-                            size={21}
-                            color={c.brand}
-                        />
+                        <Pressable
+                            onPress={handleFundWallet}
+                            disabled={isLoading || !isValidAmount}
+                            style={[
+                                styles.fundButton,
+                                {
+                                    backgroundColor: c.brand,
+                                    opacity:
+                                        isLoading || !isValidAmount ? 0.55 : 1,
+                                },
+                            ]}
+                        >
+                            {isLoading ? (
+                                <ActivityIndicator color="#FFFFFF" />
+                            ) : (
+                                <>
+                                    <Ionicons
+                                        name="add-circle-outline"
+                                        size={20}
+                                        color="#FFFFFF"
+                                    />
+
+                                    <Text style={styles.fundButtonText}>
+                                        Fund Wallet
+                                    </Text>
+                                </>
+                            )}
+                        </Pressable>
                     </View>
 
-                    <View style={styles.infoTextContainer}>
-                        <Text style={[styles.infoTitle, { color: c.text }]}>
-                            Wallet funding information
-                        </Text>
+                    <View
+                        style={[
+                            styles.infoCard,
+                            {
+                                backgroundColor: c.card,
+                                borderColor: c.line,
+                            },
+                        ]}
+                    >
+                        <View style={styles.infoIcon}>
+                            <Ionicons
+                                name="information-circle-outline"
+                                size={21}
+                                color={c.brand}
+                            />
+                        </View>
 
-                        <Text style={[styles.infoDescription, { color: c.muted }]}>
-                            This is the mock admin funding interface. The
-                            amount entered will be sent to your backend and
-                            added to the merchant wallet balance.
-                        </Text>
+                        <View style={styles.infoTextContainer}>
+                            <Text style={[styles.infoTitle, { color: c.text }]}>
+                                Wallet funding information
+                            </Text>
+
+                            <Text style={[styles.infoDescription, { color: c.muted }]}>
+                                This is the mock admin funding interface. The
+                                amount entered will be sent to your backend and
+                                added to the merchant wallet balance.
+                            </Text>
+                        </View>
                     </View>
-                </View>
-            </ScrollView>
-        </KeyboardAvoidingView>
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
     );
 }
